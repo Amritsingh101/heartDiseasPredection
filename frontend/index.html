@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Disease Predictor</title>
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>Heart Disease Prediction</h1>
+        <form id="predictForm">
+            <div class="row">
+                <label>Age<input type="number" name="Age" value="40" required /></label>
+                <label>RestingBP<input type="number" name="RestingBP" value="120" required /></label>
+                <label>Cholesterol<input type="number" name="Cholesterol" value="200" required /></label>
+                <label>FastingBS<input type="number" name="FastingBS" value="0" min="0" max="1" required /></label>
+                <label>MaxHR<input type="number" name="MaxHR" value="150" required /></label>
+                <label>Oldpeak<input type="number" name="Oldpeak" value="0.0" step="0.1" required /></label>
+            </div>
+
+            <fieldset>
+                <legend>Sex</legend>
+                <label><input type="radio" name="Sex" value="M" checked /> Male</label>
+                <label><input type="radio" name="Sex" value="F" /> Female</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Chest Pain Type</legend>
+                <label><input type="radio" name="ChestPainType" value="ATA" checked /> ATA</label>
+                <label><input type="radio" name="ChestPainType" value="NAP" /> NAP</label>
+                <label><input type="radio" name="ChestPainType" value="TA" /> TA</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Resting ECG</legend>
+                <label><input type="radio" name="RestingECG" value="Normal" checked /> Normal</label>
+                <label><input type="radio" name="RestingECG" value="ST" /> ST</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Exercise Angina</legend>
+                <label><input type="checkbox" name="ExerciseAngina" value="Y" /> Yes (Y)</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>ST Slope</legend>
+                <label><input type="radio" name="ST_Slope" value="Flat" /> Flat</label>
+                <label><input type="radio" name="ST_Slope" value="Up" checked /> Up</label>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit">Predict</button>
+                <button type="button" id="showJson">Show JSON</button>
+            </div>
+        </form>
+
+        <!-- <h2>Outgoing JSON</h2>
+      <pre id="outJson">{}</pre> -->
+
+        <h2>Response</h2>
+        <pre id="response">
+        <h1 id="probabilityValue"></h1>
+        <h2 id="prediction"></h2>
+      </pre>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
