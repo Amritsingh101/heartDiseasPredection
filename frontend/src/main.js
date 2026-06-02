@@ -7,8 +7,8 @@ const showJsonBtn = document.getElementById('showJson');
 // Falls back to the hardcoded local URL if not provided.
 const backendBase =
     import.meta.env &&
-    import.meta.env.VITE_BACKEND_URL ?
-    import.meta.env.VITE_BACKEND_URL :
+    import.meta.env.BACKEND_URL ?
+    import.meta.env.BACKEND_URL :
     'http://127.0.0.1:8000';
 const BACKEND_URL = `${backendBase.replace(/\/$/, '')}/predict`;
 
